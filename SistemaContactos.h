@@ -5,38 +5,33 @@
 #ifndef ACTIVIDADCOLABORATIVA4PEL_SISTEMACONTACTOS_H
 #define ACTIVIDADCOLABORATIVA4PEL_SISTEMACONTACTOS_H
 
-#include <string>
 
+#include <string>
 #include "ListaEnlazada.h"
 #include "Perfil.h"
-#include "Contacto.h"
 
 class SistemaContactos {
 private:
     ListaEnlazada<Perfil*> perfiles;
     Perfil* perfilActivo;
 
-    Perfil* buscarPerfil(std::string usuario);
-    void cargarDatosIniciales();
+    void mostrarMenu();
+    Perfil* buscarPerfil(const std::string& usuario);
+
 public:
     SistemaContactos();
     ~SistemaContactos();
 
-    bool  iniciarSesion(std::string usuario);
+    void ejecutar();
+    void cargarDatos();
+    bool iniciarSesion(const std::string& usuario);
     void cerrarSesion();
-    bool haySesionActiva ();
-    void mostrarPerfiles ();
+    void mostrarPerfiles();
+    void mostrarMiPerfil();
 
-    void verMiPerfil();
-    void verMisContactos();
 
-    bool agregarContacto(int id, std::string nombre,int edad, std::string ciudad, std::string correo);
-    bool modificarContacto(int id, std::string nombre,int edad, std::string ciudad,std::string correo);
-    bool eliminarContacto(int id);
-    bool buscarContacto(int id);
-
-    int exportarContactosA(std::string usuarioDestino);
-    int importarContactosDe(std::string usuarioOrigen);
+    int importarContactos(const std::string& origen);
+    int exportarContactos(const std::string& destino);
 };
 
 #endif //ACTIVIDADCOLABORATIVA4PEL_SISTEMACONTACTOS_H

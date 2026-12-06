@@ -51,4 +51,6 @@ public:
     T& obtener(int posicion);                         // precondicion: 0 <= posicion < tamano()
 };
 
+#include "ListaEnlazada.cpp"
+
 #endif //LISTAENLAZADA_LISTAENLAZADA_H
