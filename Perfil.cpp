@@ -77,6 +77,7 @@ bool Perfil::buscarContacto(int id) {
     int contador = 0;
     while (!encontrado and contador < cantidad) {
         if (this->contactos.obtener(contador).coincideId(id)) {
+            this->contactos.obtener(contador).mostrar();
             encontrado = true;
         }else {
             contador++;

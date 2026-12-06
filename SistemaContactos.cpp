@@ -220,6 +220,8 @@ void SistemaContactos::ejecutar() {
                     || ciudad.empty() || correo.empty()) {
                     std::cout << "Datos no validos: ningun campo puede quedar vacio "
                               << "y el id y la edad deben ser positivos." << std::endl;
+                } else if (this->perfilActivo->buscarContacto(id)) {
+                    std::cout << "Ya existe un contacto con ese id." << std::endl;
                 } else if (this->perfilActivo->agregarContacto(Contacto(id, nombre, edad, ciudad, correo))) {
                     std::cout << "Contacto agregado." << std::endl;
                 } else {
@@ -229,7 +231,7 @@ void SistemaContactos::ejecutar() {
             }
             case 4: {
                 int id = leerEntero("Id del contacto a modificar: ", -1);
-                std::cout << "Deja un campo vacio para no cambiarlo." << std::endl;
+                std::cout << "Los campos vacios o iguales a los actuales no se modifican." << std::endl;
                 std::string nombre = leerTexto("Nuevo nombre: ");
                 int edad = leerEntero("Nueva edad: ", -1);
                 std::string ciudad = leerTexto("Nueva ciudad: ");
